@@ -32,7 +32,7 @@ Fingerprints are the first 12 hex characters of the SHA-256, as the notebooks pr
 
 | # | Date | Commit | File fingerprint | Sent fingerprint | Change |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| 9 | 2026-11-30 | — | `600160159105` | `3c3b62129c9f` | four new frameworks: `humanity_soul`, `accessibility`, `financialisation`, `labour`; framing rewritten; `originality`/`labour` and `hedonism`/`value` boundaries |
+| 9 | 2026-11-30 | `a3bc974` | `b3c02a1d84ab` | `7b42fcd83303` | four new frameworks: `humanity_soul`, `accessibility`, `financialisation`, `labour`; framing rewritten; `originality`/`labour` and `hedonism`/`value` boundaries |
 | 8 | 2026-11-02 | — | `e4e7586cad52` | `7a9e1e9d8857` | `value` counts casual praise/criticism, not seller promotion; criteria apply literally, no argument needed |
 | 7 | 2026-11-02 | `c3473ed` | `cdb1c2c846ba` | `96d53ecfad1b` | `none` is exclusive; parser enforces it |
 | 6 | 2026-10-19 | `1b83a71` | `c4956915e763` | `6245fd0a8962` | prose only (audit documented); fence unchanged |
@@ -69,6 +69,11 @@ tweet doing both gets both. `hedonism`: simply liking or disliking a work is `va
 as `hedonism` only when pleasure or displeasure is given as the reason a work is good or bad
 art, or as what art is for. The two quoted illustrations in that sentence are invented, not
 corpus tweets.
+
+Trailing spaces at the end of two framing lines were removed after the first run: Colab
+strips trailing whitespace when it saves a notebook, so the prompt run `20261130_1716`
+actually sent already lacked them and did not match `3c3b62129c9f` (file `600160159105`, commit
+`a3bc974`). The fingerprints in the table are the stripped text, which is what that run sent.
 
 **Notebooks.** `CATEGORIES` in `01` and `01b` gains the four labels (the response-schema enum
 follows from it). The static prompt grew from 7,603 to 12,654 chars (~3,615 tokens at
