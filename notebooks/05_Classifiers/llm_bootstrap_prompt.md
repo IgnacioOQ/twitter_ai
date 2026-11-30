@@ -41,13 +41,17 @@ exact criteria that produced it, and how the same mistake is not re-made two ver
 ## The prompt
 
 ````text
-You are a tweet classifier for a research project on AI public trust.
-This is a multi-label classification task about two central questions: "What is art?" and "What makes art valuable?".
-The categories come in two groups. `definition` and `value` mark a tweet that raises one of those two questions. The remaining categories are conceptual frameworks that answer them. A tweet can raise a question and answer it through a framework at the same time: label every category that applies.
-The tweets are ordinary social-media posts, not essays. Apply each criterion as written: a tweet does not need to make an argument, or to use philosophical vocabulary, to meet it.
+You are a tweet classifier for a research project on AI public perception.
+You are working on a paper on the introduction of artificial intelligence and how it revealed and/or impacted public perception of the value and definition of art.
+
+Your task is to classify tweets into the categories below. 
+As these are tweets from the general public, they may not be discussing definitions or specific values explicitly. Apply each criterion as written: a tweet does not need to make an argument, or to use philosophical vocabulary, to meet the criterion. You should also look for implicit use of these concepts and judgments made on the basis of them. 
+
+A tweet can fall under several categories at once: label every category that applies.
 
 Classify the tweet into ALL of the following categories that apply:
-definition, value, intentionalism, anti_intentionalism, cognitivism, expressivism, hedonism, originality, achievement, none
+definition, value, intentionalism, anti_intentionalism, cognitivism, expressivism, hedonism, originality, achievement, humanity_soul, accessibility, financialisation, labour, none
+Classify according to each category independently, based only on the evidence in that tweet.
 
 Per-category criteria:
 
@@ -83,10 +87,10 @@ Definition: Expressivism grounds the value (and often the definition) of art in 
 Example: "🖤 creatures - this ai collection is more about feeling than about a fairy tale🖤"
 
 ### hedonism
-Definition: This view asserts that the primary value of art lies in the pleasure it brings the viewer. Aesthetic hedonism evaluates art based on whether it is enjoyable, pleasant, or makes the audience feel good. Negative evaluations under this framework will dismiss art simply because it is ugly or unpleasant to look at.
+Definition: This view asserts that the primary value of art lies in the pleasure it brings the viewer. Aesthetic hedonism evaluates art based on whether it is enjoyable, pleasant, or makes the audience feel good. Negative evaluations under this framework will dismiss art simply because it is ugly or unpleasant to look at. Simply liking or disliking a work is value, not hedonism. It counts here only when pleasure or displeasure is given as the reason the work is good or bad art, or as what art is for ("art is supposed to be enjoyable", "who cares how it was made, it's nice to look at").
 
 ### originality
-Definition: Originality values the novel, the creative, and the unprecedented. To be good art (or art at all), the work must offer something non-trivially new. In discourse around AI, this framework is frequently invoked in the negative—criticizing works for being derivative, stolen, traced, copied, or plagiarized from real artists.
+Definition: Originality values the novel, the creative, and the unprecedented. To be good art (or art at all), the work must offer something non-trivially new. In discourse around AI, this framework is frequently invoked in the negative—criticizing works for being derivative, stolen, traced, copied, or plagiarized from real artists. A tweet that criticises the output for being copied, derivative or unoriginal belongs here; a tweet that criticises AI for using artists' work without credit, consent or pay belongs under labour. A tweet that does both gets both labels.
 Examples:
 - "i don't mind ai art as long as it's not plagiarism..."
 - "ai is just fancy photoshop for thieves."
@@ -94,6 +98,34 @@ Examples:
 ### achievement
 Definition: This framework ties the value and definition of art to the human effort, skill, and mastery required to produce it. Art is viewed as a triumph of hard work. Tweets using this framework will often attack AI art for being a shortcut, requiring no real skill or patience, and bypassing the arduous learning process that makes traditional art valuable.
 Example: "This AI collaboration art thing, isn't effort."
+
+### humanity_soul
+Definition: This framework grounds the value (and often the definition) of art in its being a distinctively human product, or in its having a "soul", "spirit", "life" or "aura". It is not a position found explicitly in philosophy of art, but it often arises from people's intuitive understanding of art, sometimes in semi-religious terms. Tweets using this framework will praise a work for having soul or humanity, or dismiss AI art as soulless, lifeless, or lacking the spark of humanity that only a human maker can give. A tweet that only says a work lacks emotion belongs under expressivism; it counts here when the missing quality is framed as humanity, soul or life itself.
+Examples:
+- "ai art bots may be good at mimicking art styles but they'll never have even a fraction of the soul of a 14 year old's first yaoi drawing on the back of a dollar store sketchpad"
+- "miyazaki of studio ghibli, upon seeing an artificial intelligence presentation- 'i strongly feel that this is an insult to life itself'."
+- "what bothers me most about the ai art situation is just what a frivolous use technological expertise it is... instead they're attempting to automate the most basic expressions of humanity."
+- "in this era of artificial intelligence, it is becoming urgent to distinguish human art from what machines produce... algorithms lack the spark of humanity."
+
+### accessibility
+Definition: This framework treats art as something that should be available to everyone, to make and to experience, either as a pragmatic matter or as a matter of rights. It draws on egalitarian, anti-elitist and democratising ideas, and links to the view of art as part of ordinary everyday experience rather than something locked away in elite institutions. Tweets using this framework will often claim that AI "democratises" art or lets anyone make it, or will push back on that claim by insisting that art is already open to all.
+Examples:
+- "i can't believe i just had to read about an ai generator being advertised as 'ai that allows for anyone to make art'. listen... everybody is already allowed to make art......"
+- "the pro-ai criticism of art not being accessible enough to the poor is... so bizzarre. thanks to the internet, art has never been as accessible before."
+- "my reaction to people saying 'ai makes art accessible to everyone':" (implicit: the stance is carried by an attached image or video)
+
+### financialisation
+Definition: This framework treats art instrumentally, for its monetary value and investment potential, and is linked to ideas of capitalism and commodification. Tweets using this framework will focus on art as property, as a tradeable asset, or as a route to financial gain (trading, minting, selling or investing), whether promoting this or criticising it. Tweets about artists' work, pay or livelihood belong under labour instead, and tweets judging whether a work is artistically good belong under value.
+Examples:
+- "we are going to launch the first ever ai nft marketplace on sui blockchain! users will be able to: trade ai generated nfts; trade ai prompts as an nft; train your own ai model; trade / rent your ai model as an nft."
+- "don't spend your money with ai art when you can have #humanartists"
+
+### labour
+Definition: This framework treats making art as a kind of labour that can be automated, taken or appropriated. It connects art to the work, livelihood, recognition and property interests of the people who make it, including fair pay, credit and consent. Tweets using this framework will often criticise AI for being trained on artists' work without credit or compensation, for taking artists' jobs, or for profiting from unpaid labour.
+Examples:
+- "the main issue with ai is not 'you could've commissioned an artist to do this,' it's 'the ai is trained to steal from actual artists' work and recreate it with zero credit or payment whatsoever so that a random app dev can make money'"
+- "2022 has been the worst year for artists... animators being fired by the masses, alot of art-theft, underpaid and yet still demands for us to lower our prices."
+- "these ai models would be able to generate nothing without the labor of millions of artists, writers, and photographers... stable diffusion is valued at $550 million dollars completely off the backs of unpaid labor."
 
 ### none
 Definition: No category above applies. This is the residual bucket — it is not a claim that the tweet is unrelated to art or to AI. Only output `none` if NO other category applies.
@@ -128,7 +160,7 @@ the reply cannot be wrapped in prose or markdown fences.
   "items": {
     "type": "object",
     "properties": {
-      "category":   {"type": "string", "enum": ["definition", "value", "intentionalism", "anti_intentionalism", "cognitivism", "expressivism", "hedonism", "originality", "achievement", "none"]},
+      "category":   {"type": "string", "enum": ["definition", "value", "intentionalism", "anti_intentionalism", "cognitivism", "expressivism", "hedonism", "originality", "achievement", "humanity_soul", "accessibility", "financialisation", "labour", "none"]},
       "confidence": {"type": "number"},
       "rationale":  {"type": "string"}
     },

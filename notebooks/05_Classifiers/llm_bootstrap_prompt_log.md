@@ -2,7 +2,7 @@
 - status: active
 - type: log
 - id: llm_bootstrap_prompt_log
-- last_checked: 2026-11-02
+- last_checked: 2026-11-30
 <!-- content -->
 
 A record of every version of the prompt in `llm_bootstrap_prompt.md`: what changed, why, and
@@ -32,6 +32,7 @@ Fingerprints are the first 12 hex characters of the SHA-256, as the notebooks pr
 
 | # | Date | Commit | File fingerprint | Sent fingerprint | Change |
 | :-- | :-- | :-- | :-- | :-- | :-- |
+| 9 | 2026-11-30 | — | `600160159105` | `3c3b62129c9f` | four new frameworks: `humanity_soul`, `accessibility`, `financialisation`, `labour`; framing rewritten; `originality`/`labour` and `hedonism`/`value` boundaries |
 | 8 | 2026-11-02 | — | `e4e7586cad52` | `7a9e1e9d8857` | `value` counts casual praise/criticism, not seller promotion; criteria apply literally, no argument needed |
 | 7 | 2026-11-02 | `c3473ed` | `cdb1c2c846ba` | `96d53ecfad1b` | `none` is exclusive; parser enforces it |
 | 6 | 2026-10-19 | `1b83a71` | `c4956915e763` | `6245fd0a8962` | prose only (audit documented); fence unchanged |
@@ -46,6 +47,40 @@ notebook, with a second copy in `categories.md`; the two drifted, which is why t
 `sync_prompt.py` exist. The 2026-08-03 smoke runs belong to that period: 100 rows on
 `gemini-2.5-flash-lite` came back 100% `PARSE_ERROR` twice, and the move to
 `gemini-3.1-flash-lite` the same morning fixed it (0 errors on 100 and then 500 rows).
+
+### 9 — four new frameworks (2026-11-30)
+
+**Change.** The label set goes from ten to fourteen. Four frameworks are added, each with a
+definition and examples: `humanity_soul` (soul, life or humanity as what makes art valuable;
+a bare lack of emotion stays under `expressivism`), `accessibility` (art as open to everyone;
+the "AI democratises art" claim and its rebuttals), `financialisation` (art as a tradeable
+asset or a route to financial gain; artists' pay goes to `labour`, artistic judgement to
+`value`) and `labour` (art-making as work that can be automated or appropriated; credit,
+pay, consent, jobs). The opening is rewritten: the project is framed as a paper on AI and
+public perception of the value and definition of art; the two-group framing sentence is
+removed (replaced by "a tweet can fall under several categories at once"); the model is told
+to look for implicit uses of the concepts and to judge each category independently on the
+tweet's own evidence.
+
+Two boundary sentences were added before any run, from a read-through of the fence rather than
+from run evidence. `originality`: criticism of the output as copied or derivative stays there,
+criticism of AI for using artists' work without credit, consent or pay goes to `labour`, and a
+tweet doing both gets both. `hedonism`: simply liking or disliking a work is `value`; it counts
+as `hedonism` only when pleasure or displeasure is given as the reason a work is good or bad
+art, or as what art is for. The two quoted illustrations in that sentence are invented, not
+corpus tweets.
+
+**Notebooks.** `CATEGORIES` in `01` and `01b` gains the four labels (the response-schema enum
+follows from it). The static prompt grew from 7,603 to 12,654 chars (~3,615 tokens at
+`CHARS_PER_TOKEN`), so `01b`'s pre-flight ceilings were re-sized to the new upper bound:
+`MAX_SESSION_TOKENS` 10.5M → 17.5M, `AUDIT_MAX_TOKENS` 3.2M → 4.1M. `01b` is set to
+`SMOKE_TEST = True` for the first run of this version.
+
+**Evidence.** The taxonomy was extended by the user; there is no run on this version yet.
+
+**Results.** Owed: the first run's sent fingerprint check, `PARSE_ERROR` count (more labels per
+reply against the 512-token cap), label distribution of the new categories, and co-occurrence
+of `financialisation`/`labour`/`value` and `humanity_soul`/`expressivism`.
 
 ### 8 — `value` threshold and literal reading (2026-11-02)
 
