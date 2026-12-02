@@ -73,7 +73,7 @@ The `rationale` column instructs the model to quote the deciding phrase, so a di
 
 The positive labels have been read and show almost no false positives. The false negatives have
 not been read, and `none` is ~80% of every run. Section 6 of notebook `01` therefore sends a
-**fixed** number of `none`-only rows to a stronger model (`AUDIT_MODEL`, default `gemini-4-argon`)
+**fixed** number of `none`-only rows to a stronger model (`AUDIT_MODEL`, default `gemini-4-hydrogen`)
 with the **same prompt**: the `AUDIT_N` (default 500) with the most likes + retweets, topped up at
 random (`AUDIT_SEED`) when fewer than `AUDIT_N` have any engagement. Engagement is the selection
 key because those are the tweets that shape the discourse, and a false negative there costs more.

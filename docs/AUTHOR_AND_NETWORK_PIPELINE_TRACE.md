@@ -441,7 +441,7 @@ Subfolders: `Partitioned Data/` (§13.4), `Tweet Sheets/` (§13.5), `Sentiment A
 | `HITL/llm_bootstrap_usage_{timestamp}.json` | `05/01`, `05/01b` | — | API usage and cost per run; `05/01b` adds measured tokens, cost and the batch job names. |
 | `HITL/llm_bootstrap_report_<stamp>.txt` | `05/01b` | — | Run report as text: cost and tokens per batch job (passes and audit) against the pre-flight estimate, then the classification report, label co-occurrence, pass-disagreement study and audit report. Replaces the earlier `llm_bootstrap_audit_report_<stamp>.txt`. |
 | `HITL/batch/llm_bootstrap_batch_<stamp>_{pass1,pass2,audit}.jsonl` | `05/01b` | — | Batch API request files, one per job; the record of what was sent. |
-| `HITL/batch/llm_bootstrap_batch_<stamp>_{pass1,pass2,audit}_results.jsonl` | `05/01b` | — | Downloaded batch results; the API deletes its copy after six weeks. |
+| `HITL/batch/llm_bootstrap_batch_<stamp>_{pass1,pass2,audit}_results.jsonl` | `05/01b` | — | Downloaded batch results; the API does not say how long it keeps its copy. |
 | `HITL/batch/llm_bootstrap_batch_state_<stamp>.json` | `05/01b` | `05/01b` | Job names and selection of a batch run; read when `RESUME_RUN_STAMP` is set. |
 | `Final/final_annotated_tweets.pkl` (+ `.csv`) | `05/03` | — | Final annotations for the whole AI corpus, retweets included (labels inherited from their originals). The former `05/04` mass-inference notebook was deleted 2026-11-02: 03 already covers the pruned corpus, and 04 read the unpruned stage-1 dictionary. |
 
